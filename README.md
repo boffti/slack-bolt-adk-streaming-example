@@ -2,7 +2,7 @@
 
 This Bolt for Python template demonstrates how to build [AI Apps](https://docs.slack.dev/ai/) in Slack.
 
-Models from [OpenAI](https://openai.com) are used and can be customized for prompts of all kinds.
+This template uses [Google ADK (Agent Development Kit)](https://google.github.io/adk-docs/) to implement a multi-agent system with specialized agents for different tasks, powered by Google's Gemini models.
 
 ## Setup
 
@@ -93,13 +93,48 @@ pip install -r requirements.txt
 
 ## Providers
 
-### OpenAI Setup
+### Google ADK Setup
 
-Unlock the OpenAI models from your OpenAI account dashboard by clicking [create a new secret key](https://platform.openai.com/api-keys), then save your OpenAI key into the `.env` file as `OPENAI_API_KEY` like so:
+This template uses Google's Agent Development Kit (ADK) with Gemini models. You'll need to set up Google Cloud authentication:
 
-```zsh
-OPENAI_API_KEY=YOUR_OPEN_API_KEY
+#### Option 1: Using Service Account (Recommended for Production)
+
+1. Create a Google Cloud project at [Google Cloud Console](https://console.cloud.google.com/)
+2. Enable the Vertex AI API
+3. Create a service account and download the JSON key file
+4. Set the path to your service account key in `.env`:
+
+```sh
+GOOGLE_APPLICATION_CREDENTIALS=/path/to/your/service-account-key.json
 ```
+
+#### Option 2: Using API Key (Simpler for Development)
+
+1. Get an API key from [Google AI Studio](https://aistudio.google.com/app/apikey)
+2. Add it to your `.env` file:
+
+```sh
+GOOGLE_API_KEY=YOUR_GOOGLE_API_KEY
+```
+
+#### Option 3: Using Application Default Credentials
+
+Run the following command to authenticate:
+
+```sh
+gcloud auth application-default login
+```
+
+### Multi-Agent System
+
+This template implements a multi-agent system with:
+
+- **CoordinatorAgent**: Routes requests to specialized agents
+- **MathAgent**: Handles mathematical calculations
+- **TextAgent**: Processes text formatting and analysis
+- **InfoAgent**: Provides general information and utilities
+
+Each agent has access to specific tools and can be extended with additional capabilities.
 
 ## Development
 
