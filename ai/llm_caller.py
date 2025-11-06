@@ -92,7 +92,9 @@ async def call_llm(
         user_id=user_id, session_id=session_id, new_message=new_message
     ):
         # Log the full event for debugging
-        logger.info(f"ADK Event - Author: {event.author}, Has content: {bool(event.content)}")
+        logger.info(
+            f"ADK Event - Author: {event.author}, Has content: {bool(event.content)}"
+        )
         logger.info(f"Event attributes: {dir(event)}")
 
         # Detect agent changes/transfers

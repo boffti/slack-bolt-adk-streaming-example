@@ -20,7 +20,9 @@ def get_current_time() -> Dict[str, str]:
         "status": "success",
         "current_time": now.strftime("%Y-%m-%d %H:%M:%S"),
         "day_of_week": now.strftime("%A"),
-        "timezone": "UTC" if datetime.datetime.now().tzinfo is None else str(datetime.datetime.now().tzinfo),
+        "timezone": "UTC"
+        if datetime.datetime.now().tzinfo is None
+        else str(datetime.datetime.now().tzinfo),
     }
 
 
@@ -78,7 +80,12 @@ def format_text(text: str, format_type: str = "uppercase") -> Dict[str, str]:
             "message": f"Unknown format type: {format_type}. Use 'uppercase', 'lowercase', 'title', or 'reverse'.",
         }
 
-    return {"status": "success", "original": text, "formatted": formatted, "format_type": format_type}
+    return {
+        "status": "success",
+        "original": text,
+        "formatted": formatted,
+        "format_type": format_type,
+    }
 
 
 def count_words(text: str) -> Dict[str, Any]:
@@ -144,4 +151,3 @@ def get_help_info() -> Dict[str, str]:
             "create_list - Create formatted lists from text",
         ],
     }
-
